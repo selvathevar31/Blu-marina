@@ -1,0 +1,172 @@
+.heroSection {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.bannerCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mediaArea {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 74px);
+  height: calc(100svh - 74px);
+  min-height: 480px;
+  overflow: hidden;
+  background: #0d161f;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: opacity 0.9s ease-in-out;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.heroVideoActive {
+  opacity: 1;
+  z-index: 2;
+}
+
+.heroVideoInactive {
+  opacity: 0;
+  z-index: 1;
+}
+
+.topGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  z-index: 3;
+  background: linear-gradient(to bottom, rgba(12, 16, 22, 0.62), transparent);
+  pointer-events: none;
+}
+
+.toggleVlm {
+  position: absolute;
+  bottom: 64px;
+  right: 16px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 65%;
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 16 16' fill='%23fff' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' d='M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06M6 5.04 4.312 6.39A.5.5 0 0 1 4 6.5H2v3h2a.5.5 0 0 1 .312.11L6 10.96zm7.854.606a.5.5 0 0 1 0 .708L12.207 8l1.647 1.646a.5.5 0 0 1-.708.708L11.5 8.707l-1.646 1.647a.5.5 0 0 1-.708-.708L10.793 8 9.146 6.354a.5.5 0 1 1 .708-.708L11.5 7.293l1.646-1.647a.5.5 0 0 1 .708 0' clip-rule='evenodd'/></svg>");
+}
+
+.toggleVlmActive {
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 16 16' fill='%23fff' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' d='M9 4a.5.5 0 0 0-.812-.39L5.825 5.5H3.5A.5.5 0 0 0 3 6v4a.5.5 0 0 0 .5.5h2.325l2.363 1.89A.5.5 0 0 0 9 12zM6.312 6.39 8 5.04v5.92L6.312 9.61A.5.5 0 0 0 6 9.5H4v-3h2a.5.5 0 0 0 .312-.11M12.025 8a4.5 4.5 0 0 1-1.318 3.182L10 10.475A3.5 3.5 0 0 0 11.025 8 3.5 3.5 0 0 0 10 5.525l.707-.707A4.5 4.5 0 0 1 12.025 8' clip-rule='evenodd'/></svg>");
+}
+
+.topRightRera {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  text-align: right;
+  pointer-events: none;
+}
+
+.reraCopy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.reraSmall {
+  font-size: 9px;
+  opacity: 0.85;
+}
+
+.reraNum {
+  font-family: var(--gtFont);
+  font-size: 11px;
+}
+
+.reraUrl {
+  font-size: 8px;
+  opacity: 0.8;
+}
+
+.reraQrBox {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 992px) {
+  .heroSection {
+    margin: 0;
+  }
+
+  .mediaArea {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+  }
+
+  .toggleVlm {
+    width: clamp(36px, 2.8vw, 48px);
+    height: clamp(36px, 2.8vw, 48px);
+    bottom: clamp(78px, 5.5vw, 96px);
+    right: clamp(18px, 1.8vw, 32px);
+  }
+
+  .topRightRera {
+    top: 2vw;
+    right: 2.5vw;
+    gap: 0.7vw;
+  }
+
+  .reraSmall {
+    font-size: 0.62vw;
+  }
+
+  .reraNum {
+    font-size: 0.98vw;
+  }
+
+  .reraUrl {
+    font-size: 0.55vw;
+  }
+
+  .reraQrBox {
+    width: 3.6vw;
+    height: 3.6vw;
+    font-size: 0.75vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroVideo {
+    transition: none;
+  }
+}

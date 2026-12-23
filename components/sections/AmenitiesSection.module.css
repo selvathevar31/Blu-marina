@@ -1,0 +1,182 @@
+.amentSection {
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rightCol {
+  min-width: 0;
+  width: 100%;
+}
+
+.headingWrap {
+  display: flex;
+  flex-direction: column;
+  font-weight: 400;
+  color: #16181c;
+  margin: 0;
+}
+
+.heroCount {
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-size: 68px;
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #16181c;
+}
+
+.heroLabel {
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: #16181c;
+  margin-top: 6px;
+}
+
+.amentSwiper {
+  overflow: visible;
+}
+
+.amentBox {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  line-height: 1.15;
+  color: var(--black);
+  font-family: var(--gtFont);
+  font-size: 15px;
+}
+
+.amentImgBox {
+  height: 250px;
+  margin-bottom: 17.5px;
+  overflow: hidden;
+}
+
+.amentImgBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.8s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global(.in-view) .amentImgBox img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+:global(.in-view) .amentBox:hover .amentImgBox img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amentImgBox img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.captionBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.amentTitle {
+  display: block;
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #16181c;
+}
+
+.captionRule {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: #c8a567;
+  margin: 8px 0;
+}
+
+.amentLevel {
+  display: block;
+  font-family: var(--gambettaFont);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #2c2824;
+}
+
+@media (min-width: 992px) {
+  .row {
+    grid-template-columns: 25% 75%;
+    gap: 0;
+  }
+
+  .leftCol {
+    padding-right: 1.5vw;
+  }
+
+  .heroCount {
+    font-size: clamp(86px, 9.028vw, 134px);
+  }
+
+  .heroLabel {
+    font-size: clamp(36px, 3.75vw, 56px);
+    margin-top: 0.35vw;
+  }
+
+  .rightCol {
+    min-width: 0;
+  }
+
+  .amentSwiper {
+    overflow: hidden;
+    margin-right: -7.656vw;
+  }
+
+  .amentBox {
+    font-size: 1.563vw;
+  }
+
+  .amentTitle {
+    font-size: clamp(24px, 2.15vw, 34px);
+  }
+
+  .captionRule {
+    width: 2.5vw;
+    margin: 0.65vw 0;
+  }
+
+  .amentLevel {
+    font-size: clamp(13.5px, 1.042vw, 16px);
+  }
+
+  .amentImgBox {
+    height: 25.365vw;
+    margin-bottom: 1.833vw;
+  }
+}

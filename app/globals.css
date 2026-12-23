@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Belleza&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,400i,500i&display=swap');
+
+/*
+ * Blu Marina — Design System & Layout Rules
+ * Reproduces the visual architecture of https://raaya.runwalrealty.com/
+ */
+
+:root {
+  --gtFont: 'Belleza', Georgia, serif;
+  --gambettaFont: 'Gambetta', 'Lora', Georgia, serif;
+  --gold: #312a24;
+  --logoGold: #aa8a4b;
+  --logoGoldDark: #8f7340;
+  --formCream: #fff7e9;
+  --footerBg: #302a24;
+  --white: #ffffff;
+  --black: #000000;
+  --lightBlack: #363636;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto !important;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--gambettaFont);
+  color: var(--lightBlack);
+  background-color: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a,
+a:hover,
+a:focus {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+img,
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+section {
+  margin-bottom: 50px;
+  overflow: hidden;
+  scroll-margin-top: 120px;
+}
+
+.bmContainer {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.title {
+  font-family: var(--gtFont);
+  color: var(--black);
+  margin-bottom: 15px;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.title span {
+  color: var(--gold);
+  display: block;
+  font-size: 14px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.cta {
+  padding: 12.5px 24px;
+  border: 1px solid var(--gold);
+  color: var(--white);
+  border-radius: 100vw;
+  line-height: 1;
+  font-family: var(--gtFont);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  transition: all 0.3s ease-in-out;
+}
+
+.cta:hover {
+  background: var(--white);
+  color: var(--gold);
+}
+
+.cta:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Slider Controls & Progressbar (matches Runwal Raaya) */
+.sliderControl {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sliderNavBtn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  transition: opacity 0.2s ease;
+}
+
+.sliderNavBtn.swiper-button-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.sliderProgressWrap {
+  position: relative;
+  flex: 1 1 auto;
+  height: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.sliderProgressWrap .swiper-pagination-progressbar.swiper-pagination-horizontal {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: rgba(49, 42, 36, 0.2);
+}
+
+.sliderProgressWrap .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+  background: var(--gold);
+}
+
+.sliderProgressWrap .swiper-pagination-progressbar::before,
+.sliderProgressWrap .swiper-pagination-progressbar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+  background: var(--gold);
+}
+
+.sliderProgressWrap .swiper-pagination-progressbar::before {
+  left: 0;
+}
+
+.sliderProgressWrap .swiper-pagination-progressbar::after {
+  right: 0;
+}
+
+/* Scroll reveal utility */
+.animateThis {
+  position: relative;
+  will-change: opacity, transform;
+}
+
+.slideTop {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.slideTop.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.slideLeft {
+  opacity: 0;
+  transform: translate3d(40px, 0, 0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.slideLeft.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.slideRight {
+  opacity: 0;
+  transform: translate3d(-40px, 0, 0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.slideRight.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.fadeIn {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.fadeIn.in-view {
+  opacity: 1;
+}
+
+@media (min-width: 992px) {
+  section {
+    margin-bottom: 5.208vw;
+  }
+
+  p {
+    margin-bottom: 0.833vw;
+  }
+
+  .bmContainer {
+    padding: 0 7.656vw;
+    max-width: inherit;
+  }
+
+  .title {
+    font-size: 2.604vw;
+    line-height: 3.125vw;
+    margin-bottom: 1.563vw;
+  }
+
+  .title span {
+    font-size: 1.146vw;
+    line-height: 1;
+    margin-bottom: 1.25vw;
+  }
+
+  .cta {
+    padding: 1.05vw 1.6vw;
+    min-width: 8.594vw;
+    font-size: 1.042vw;
+  }
+
+  .sliderControl {
+    margin-top: 3vw;
+    gap: 1vw;
+  }
+
+  .sliderNavBtn {
+    width: 1.563vw;
+    height: 1.563vw;
+  }
+
+  .sliderProgressWrap .swiper-pagination-progressbar.swiper-pagination-horizontal {
+    height: 0.078vw;
+  }
+
+  .sliderProgressWrap .swiper-pagination-progressbar::before,
+  .sliderProgressWrap .swiper-pagination-progressbar::after {
+    width: 0.365vw;
+    height: 0.365vw;
+  }
+}
+
+@media (min-width: 1201px) {
+  body {
+    font-size: 1.146vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animateThis,
+  .slideTop,
+  .slideLeft,
+  .slideRight,
+  .fadeIn {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

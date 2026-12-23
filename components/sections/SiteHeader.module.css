@@ -1,0 +1,320 @@
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: var(--white);
+  z-index: 999;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  padding: 12px 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mobileToggleWrap {
+  display: flex;
+  align-items: center;
+}
+
+.menuBtn {
+  display: block;
+  padding: 0;
+  width: 30px;
+  height: 20px;
+  position: relative;
+}
+
+.menuBtn span {
+  display: block;
+  background: var(--black);
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.menuBtn span:nth-child(1) {
+  transform: translate3d(0, -10px, 0);
+}
+
+.menuBtn span:nth-child(4) {
+  transform: translate3d(0, 10px, 0);
+}
+
+.menuBtnActive span:nth-child(1),
+.menuBtnActive span:nth-child(4) {
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  width: 0;
+}
+
+.menuBtnActive span:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+.menuBtnActive span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.projectLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: clamp(138px, 38vw, 178px);
+  height: 36px;
+  overflow: hidden;
+}
+
+.brandLogoImg {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logoDesktopWh {
+  display: none;
+  width: 100%;
+}
+
+.logoDesktopClr {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.developerCol {
+  margin-left: auto;
+}
+
+.developerLogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.devImg {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.devCaption {
+  font-family: var(--gtFont);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  color: var(--logoGoldDark);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.menuCol {
+  position: static;
+}
+
+.nav {
+  display: none;
+  width: 100%;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  padding: 20px 30px 30px;
+  background: var(--white);
+  z-index: 999;
+  border-top: 5px solid var(--gold);
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+}
+
+.navOpen {
+  display: block;
+}
+
+.navInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.menuList {
+  display: block;
+}
+
+.menuList li {
+  line-height: 1;
+  font-family: var(--gtFont);
+  color: var(--black);
+}
+
+.menuList li a {
+  display: block;
+  position: relative;
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.navCtaWrap {
+  display: none;
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  z-index: 99;
+}
+
+@media (min-width: 992px) {
+  .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+    box-shadow: none;
+    padding-top: 2.113vw;
+    padding-bottom: 1.548vw;
+    z-index: 999;
+  }
+
+  .mobileToggleWrap {
+    display: none;
+  }
+
+  .logoDesktopWh {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logoDesktopWh .brandLogoImg {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
+      drop-shadow(0 0 1px rgba(255, 255, 255, 0.95));
+  }
+
+  .logoDesktopClr,
+  .menuCol,
+  .developerCol {
+    display: none;
+  }
+
+  .header.fixed {
+    background: var(--white);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    padding: 0.5vw 0;
+    animation: slideDownHeader 0.3s ease-in-out;
+  }
+
+  @keyframes slideDownHeader {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .header.fixed .logoDesktopWh {
+    display: none;
+  }
+
+  .header.fixed .logoDesktopClr,
+  .header.fixed .menuCol,
+  .header.fixed .developerCol {
+    display: block;
+  }
+
+  .header.fixed .logoDesktopClr {
+    display: flex;
+    align-items: center;
+  }
+
+  .projectLogo {
+    width: clamp(180px, 13.8vw, 220px);
+    height: clamp(50px, 4.2vw, 64px);
+  }
+
+  .developerCol {
+    margin-left: 0;
+  }
+
+  .devImg {
+    width: 3.1vw;
+    height: 3.1vw;
+  }
+
+  .devCaption {
+    font-size: 0.48vw;
+  }
+
+  .nav {
+    display: block;
+    position: static;
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border-top: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .navInner {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.2vw;
+  }
+
+  .menuList {
+    display: flex;
+    align-items: center;
+    gap: 1.563vw;
+  }
+
+  .menuList li {
+    padding: 1.7vw 0;
+    font-size: 1.042vw;
+  }
+
+  .menuList li a {
+    padding: 0 0 0.521vw;
+    border-bottom: 0;
+    font-size: inherit;
+    white-space: nowrap;
+  }
+
+  .menuList li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 0;
+    margin: 0 auto;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease-in-out;
+  }
+
+  .menuList li a:hover::after,
+  .menuList li a.activeLink::after {
+    width: 100%;
+  }
+
+  .navCtaWrap {
+    display: block;
+  }
+
+  .enquireBtn {
+    padding: 0.95vw 1.35vw;
+    white-space: nowrap;
+  }
+}

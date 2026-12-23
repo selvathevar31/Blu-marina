@@ -1,0 +1,155 @@
+.contactForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactForm > * {
+  margin-bottom: 30px;
+}
+
+.contactForm > *:last-child {
+  margin-bottom: 0;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-family: var(--gtFont);
+  font-size: 14px;
+  color: var(--lightBlack);
+  margin-bottom: 6px;
+}
+
+.label span {
+  color: #f00;
+}
+
+.formControl {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--gold);
+  padding: 6px 0 8px;
+  font-family: var(--gtFont);
+  font-size: 14px;
+  color: var(--black);
+  outline: none;
+}
+
+.formControl::placeholder {
+  color: #777066;
+}
+
+.formControl:focus {
+  border-bottom-color: var(--black);
+}
+
+.formCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.formCheckInput {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: #1976d2;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.formCheckLabel {
+  font-family: var(--gambettaFont);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--lightBlack);
+  cursor: pointer;
+}
+
+.fieldError {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b42318;
+}
+
+.feedback {
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+
+.feedbackSuccess {
+  background: #edf6ee;
+  border-color: #518754;
+  color: #1d4b21;
+}
+
+.feedbackError {
+  background: #fdf2f2;
+  border-color: #c75b5b;
+  color: #7b1e1e;
+}
+
+.sailOverview .label {
+  font-family: var(--gambettaFont);
+  font-weight: 500;
+  color: #2b2926;
+}
+
+.sailOverview .formControl {
+  border-bottom: 1px solid #9e998e;
+  color: #1f1d1a;
+  font-family: var(--gambettaFont);
+}
+
+.sailOverview .formControl:focus {
+  border-bottom-color: #c8a567;
+}
+
+.sailSubmitBtn {
+  gap: 12px;
+  background: #2b241d;
+  border-color: #2b241d;
+  padding: 13px 34px;
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sailSubmitBtn:hover {
+  background: #1a1510;
+  color: #ffffff;
+  border-color: #c8a567;
+  transform: translateY(-1px);
+}
+
+@media (min-width: 992px) {
+  .contactForm > * {
+    margin-bottom: 2.3vw;
+  }
+
+  .dense > * {
+    margin-bottom: 1.5vw;
+  }
+
+  .label {
+    font-size: 1.042vw;
+    margin-bottom: 0.7vw;
+  }
+
+  .dense .label {
+    margin-bottom: 0.25vw;
+  }
+
+  .formControl {
+    font-size: 0.92vw;
+  }
+
+  .formCheckLabel {
+    font-size: 1.042vw;
+  }
+}

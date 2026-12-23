@@ -1,0 +1,369 @@
+.connectivitySection {
+  position: relative;
+  background: #fcfaf6;
+  padding: 40px 0 48px;
+}
+
+.headingWrap {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--gtFont);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9b7e46;
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.15;
+  color: #161616;
+  margin: 0 0 10px;
+}
+
+.headingRule {
+  display: block;
+  width: 68px;
+  height: 1px;
+  background: #dfd2b5;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.mapCol {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+}
+
+.mapFrame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 290px;
+  aspect-ratio: 16 / 11;
+  border: 1px solid #d9cfa8;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #eef3f7;
+}
+
+.mapIframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.mapPinBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d9cfa8;
+  border-radius: 999px;
+  font-family: var(--gambettaFont);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #26221d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.mapPinBadge:hover {
+  background: #ffffff;
+  border-color: #aa8a4b;
+}
+
+.mapPinIcon {
+  color: #aa8a4b;
+  flex: 0 0 auto;
+}
+
+.verticalDivider {
+  display: none;
+}
+
+.nearbyCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nearbyHeading {
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #134e5e;
+  margin: 0 0 14px;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.accordionCard {
+  background: #ffffff;
+  border: 1px solid #dfd3b8;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.accordionCardOpen {
+  background: #faf6eb;
+  border-color: #d2c19b;
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.iconBadge {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: #f4ebd2;
+  color: #9b7d42;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.catTitle {
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: #134e5e;
+  word-break: break-word;
+}
+
+.catCount {
+  font-variant-numeric: lining-nums;
+  font-weight: 500;
+  color: #5b6a6e;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  color: #2f3538;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+}
+
+.accordionBodyWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.accordionBodyOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordionBodyInner {
+  overflow: hidden;
+}
+
+.itemList {
+  padding: 2px 12px 12px;
+  margin: 0;
+}
+
+.itemRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #ece3ce;
+  font-family: var(--gambettaFont);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #2a2723;
+}
+
+.itemRow:first-child {
+  border-top: 0;
+}
+
+.itemName {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.itemDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #aa8a4b;
+  flex: 0 0 auto;
+  transform: translateY(-2px);
+}
+
+.itemTime {
+  font-variant-numeric: lining-nums;
+  text-align: right;
+  max-width: 48%;
+  flex: 0 0 auto;
+  color: #3b352e;
+  font-weight: 500;
+}
+
+.proposedTime {
+  font-style: italic;
+  font-weight: 400;
+  color: #7a663c;
+  background: rgba(244, 235, 210, 0.7);
+  border: 1px solid #e4d6b5;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+@media (min-width: 992px) {
+  .connectivitySection {
+    padding: 3.4vw 0 3.8vw;
+  }
+
+  .headingWrap {
+    margin-bottom: 1.65vw;
+  }
+
+  .eyebrow {
+    font-size: clamp(11px, 0.82vw, 14px);
+    margin-bottom: 0.45vw;
+  }
+
+  .sectionTitle {
+    font-size: clamp(32px, 2.55vw, 44px);
+    margin-bottom: 0.6vw;
+  }
+
+  .headingRule {
+    width: 5vw;
+  }
+
+  .splitGrid {
+    grid-template-columns: 56% 1px minmax(0, 1fr);
+    gap: 0 1.85vw;
+    align-items: stretch;
+  }
+
+  .mapCol {
+    height: auto;
+  }
+
+  .mapFrame {
+    aspect-ratio: auto;
+    min-height: clamp(430px, 32vw, 520px);
+    height: 100%;
+  }
+
+  .verticalDivider {
+    display: block;
+    width: 1px;
+    height: 100%;
+    background: #c8ad73;
+  }
+
+  .nearbyCol {
+    justify-content: flex-start;
+  }
+
+  .nearbyHeading {
+    font-size: clamp(22px, 1.75vw, 28px);
+    margin-bottom: 1vw;
+  }
+
+  .accordionList {
+    gap: 0.72vw;
+  }
+
+  .accordionHeader {
+    padding: 0.72vw 1vw;
+  }
+
+  .iconBadge {
+    width: clamp(30px, 2.25vw, 38px);
+    height: clamp(30px, 2.25vw, 38px);
+  }
+
+  .catTitle {
+    font-size: clamp(13.5px, 1.02vw, 17px);
+  }
+
+  .itemList {
+    padding: 0.15vw 1vw 0.85vw 1.25vw;
+  }
+
+  .itemRow {
+    padding: 0.5vw 0;
+    font-size: clamp(13px, 0.94vw, 15.5px);
+  }
+
+  .itemTime {
+    max-width: 44%;
+  }
+
+  .proposedTime {
+    font-size: clamp(11px, 0.8vw, 13px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .accordionBodyWrap,
+  .accordionCard {
+    transition: none;
+  }
+}

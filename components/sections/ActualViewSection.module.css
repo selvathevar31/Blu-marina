@@ -1,0 +1,145 @@
+.actualViewSection {
+  position: relative;
+  width: 100%;
+  height: 72vh;
+  height: 72svh;
+  min-height: 520px;
+  max-height: 760px;
+  margin-bottom: 0;
+  overflow: hidden;
+  background: #6db8e8;
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 68%;
+  display: block;
+}
+
+.topVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 30, 52, 0.28) 0%,
+    rgba(8, 30, 52, 0.1) 34%,
+    rgba(8, 30, 52, 0) 58%
+  );
+  pointer-events: none;
+}
+
+.contentWrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 20px 0;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.eyebrowRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.eyebrowLine {
+  width: 28px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.48);
+  flex: 0 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--gtFont);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 10px rgba(8, 28, 48, 0.35);
+}
+
+.headline {
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(8, 28, 48, 0.32);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .actualViewSection {
+    height: 82vh;
+    height: 82svh;
+    max-height: 860px;
+  }
+
+  .bgImage {
+    object-position: center bottom;
+  }
+
+  .contentWrap {
+    padding-top: 64px;
+  }
+
+  .eyebrowLine {
+    width: 52px;
+  }
+
+  .eyebrow {
+    font-size: 12.5px;
+  }
+
+  .headline {
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 992px) {
+  .actualViewSection {
+    height: 88vh;
+    height: 88svh;
+    min-height: 640px;
+    max-height: 980px;
+    margin-bottom: 0;
+  }
+
+  .bgImage {
+    object-position: center bottom;
+  }
+
+  .contentWrap {
+    padding-top: clamp(56px, 5.2vw, 92px);
+  }
+
+  .eyebrowRow {
+    gap: 1.25vw;
+    margin-bottom: 0.9vw;
+  }
+
+  .eyebrowLine {
+    width: clamp(44px, 4.4vw, 72px);
+  }
+
+  .eyebrow {
+    font-size: clamp(12px, 0.92vw, 15px);
+  }
+
+  .headline {
+    font-size: clamp(44px, 4.15vw, 68px);
+  }
+}

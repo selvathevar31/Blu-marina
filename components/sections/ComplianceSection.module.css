@@ -1,0 +1,69 @@
+.complianceSection {
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.regText {
+  line-height: 1.6;
+}
+
+.portalLink {
+  text-decoration: underline;
+}
+
+.qrGrid {
+  display: flex;
+  gap: 16px;
+}
+
+.qrSlot {
+  width: 118px;
+  height: 118px;
+  border: 1px dashed #bfb6a7;
+  background: #faf7f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-family: var(--gtFont);
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.qrSlot small {
+  font-family: var(--gambettaFont);
+  font-size: 10px;
+  color: var(--lightBlack);
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+
+@media (min-width: 992px) {
+  .row {
+    gap: 7.813vw;
+  }
+
+  .qrSlot {
+    width: 10.4vw;
+    height: 10.4vw;
+    font-size: 0.9vw;
+  }
+
+  .qrSlot small {
+    font-size: 0.72vw;
+  }
+}

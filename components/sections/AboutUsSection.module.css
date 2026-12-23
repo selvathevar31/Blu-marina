@@ -1,0 +1,127 @@
+.aboutUs {
+  position: relative;
+  text-align: center;
+  padding: 50px 0;
+  background: linear-gradient(180deg, #faf7f2 0%, #f4eee4 50%, #faf7f2 100%);
+}
+
+.archBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 500' fill='none'%3E%3Cpath d='M220 500V190C220 95 295 30 385 30C475 30 550 95 550 190V500' stroke='%23e6ded0' stroke-width='2'/%3E%3Cpath d='M555 500V190C555 95 630 30 720 30C810 30 885 95 885 190V500' stroke='%23e6ded0' stroke-width='2'/%3E%3Cpath d='M890 500V190C890 95 965 30 1055 30C1145 30 1220 95 1220 190V500' stroke='%23e6ded0' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+}
+
+.contentContainer {
+  position: relative;
+  z-index: 1;
+}
+
+.centerWrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.description {
+  margin: 0 auto;
+  max-width: 68ch;
+}
+
+.counterWrp {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 28px;
+  margin-top: 32px;
+}
+
+.statCol {
+  position: relative;
+  padding: 0 16px;
+}
+
+.statCol::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 1px;
+  height: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--gold);
+  opacity: 0.72;
+}
+
+.statCol:last-child::after {
+  display: none;
+}
+
+.countBox {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  color: #1c1916;
+  font-family: 'Cormorant Garamond', var(--gtFont), Georgia, serif;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.countBox h5 {
+  margin: 0;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.countBox,
+.countBox h5 {
+  font-size: 38px;
+}
+
+.counterTxt {
+  display: block;
+  font-family: var(--gambettaFont);
+  font-size: 14px;
+  color: var(--lightBlack);
+}
+
+@media (max-width: 767px) {
+  .statCol::after {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .counterWrp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .aboutUs {
+    padding: 5.208vw 0;
+  }
+
+  .counterWrp {
+    margin-top: 3.5vw;
+  }
+
+  .statCol::after {
+    height: 4.5vw;
+  }
+
+  .countBox {
+    margin-bottom: 0.9vw;
+  }
+
+  .countBox,
+  .countBox h5 {
+    font-size: clamp(38px, 3.15vw, 52px);
+  }
+
+  .counterTxt {
+    font-size: clamp(14px, 1.12vw, 18px);
+  }
+}

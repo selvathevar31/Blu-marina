@@ -1,0 +1,234 @@
+.fixedDiv {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--logoGold);
+  color: var(--white);
+  padding: 10px 0;
+  text-align: center;
+  z-index: 1000;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.mobileBarGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.fixedDiv button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 6px;
+  color: var(--white);
+  font-family: var(--gtFont);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.fixedDiv svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.divLine {
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btnDwnld,
+.btnEnq {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .fixedDiv button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media (min-width: 992px) {
+  .fixedDiv {
+    display: none;
+  }
+
+  .btnDwnld,
+  .btnEnq {
+    position: fixed;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: var(--logoGold);
+    color: var(--white);
+    font-family: var(--gtFont);
+    font-size: clamp(11px, 0.8vw, 12.5px);
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 0;
+    z-index: 100;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.35s ease,
+      background 0.3s ease;
+    animation: fixedBtnIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .btnDwnld {
+    left: 15px;
+    animation-delay: 0.5s;
+  }
+
+  .btnEnq {
+    right: 15px;
+    animation-delay: 0.65s;
+  }
+
+  .btnDwnld::before,
+  .btnEnq::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: btnShine 5s ease-in-out 2s infinite;
+  }
+
+  .btnEnq::before {
+    animation-delay: 3.5s;
+  }
+
+  .btnDwnld:hover,
+  .btnEnq:hover {
+    background: var(--black);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .btnDwnld svg,
+  .btnEnq svg {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+    transition: transform 0.35s ease;
+  }
+
+  .btnDwnld:hover svg {
+    transform: translateY(2px);
+  }
+
+  .btnEnq:hover svg {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes fixedBtnIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes btnShine {
+  0%,
+  82% {
+    left: -120%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* Modal interior layouts */
+.splitModal {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.modalImgCol {
+  height: 210px;
+}
+
+.modalFormWrp {
+  padding: 28px;
+}
+
+.modalTitle {
+  margin-bottom: 18px;
+}
+
+.brochureNote {
+  font-size: 13px;
+  color: var(--lightBlack);
+  margin-bottom: 16px;
+}
+
+.lightboxBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lightboxMedia {
+  width: 100%;
+  height: 68vh;
+  max-height: 600px;
+}
+
+.lightboxCaption {
+  font-family: var(--gtFont);
+  font-size: 16px;
+  text-align: center;
+  color: #ffffff;
+}
+
+@media (min-width: 992px) {
+  .splitModal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modalImgCol {
+    height: auto;
+    min-height: 460px;
+  }
+
+  .modalFormWrp {
+    padding: 2vw 3.2vw;
+  }
+
+  .modalTitle {
+    font-size: 2vw !important;
+    line-height: 2.3vw !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnDwnld,
+  .btnEnq,
+  .btnDwnld::before,
+  .btnEnq::before {
+    animation: none;
+  }
+}

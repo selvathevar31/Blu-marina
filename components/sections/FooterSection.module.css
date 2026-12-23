@@ -1,0 +1,105 @@
+.footer {
+  width: 100%;
+  background: var(--footerBg);
+  color: var(--white);
+}
+
+.band {
+  background: var(--footerBg);
+  color: var(--white);
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.accordionBtn {
+  color: var(--white);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  font-family: var(--gambettaFont);
+  font-size: 14px;
+}
+
+.accordionBtn::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 16 16' fill='%23fff' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z' clip-rule='evenodd'/></svg>");
+  transition: transform 0.25s ease;
+}
+
+.open::after {
+  transform: rotate(180deg);
+}
+
+.accordionBody {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.accordionBody p {
+  margin-bottom: 0;
+}
+
+.brandMetaBand {
+  background: #27221d;
+  padding: 14px 0;
+}
+
+.brandMetaInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.brandLockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footerLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.metaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.metaLinks a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 991px) {
+  .footer {
+    padding-bottom: 60px;
+  }
+}
+
+@media (min-width: 992px) {
+  .band {
+    padding: 1vw 0;
+  }
+
+  .accordionBtn {
+    font-size: 1.1vw;
+  }
+}
