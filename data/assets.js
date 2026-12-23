@@ -64,7 +64,7 @@ export const ASSET_SLOTS = {
     {
       id: 'hl-2',
       title: '60+ Amenities',
-      src: '/highlights/60+%20amenties%20.jpeg',
+      src: '/highlights/60-plus-amenities.jpeg',
       alt: 'Blu Marina — 60+ Amenities Clubhouse',
       caption: '60+ Amenities',
       objectPosition: 'center center',
@@ -72,7 +72,7 @@ export const ASSET_SLOTS = {
     {
       id: 'hl-3',
       title: 'G+37 Grandeur',
-      src: '/highlights/G+37%20grandeur.jpeg',
+      src: '/highlights/g-plus-37-grandeur.jpeg',
       alt: 'Blu Marina — G+37 Grandeur Tower Elevation',
       caption: 'G+37 Grandeur',
       objectPosition: '70% center',

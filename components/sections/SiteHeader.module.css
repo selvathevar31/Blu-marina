@@ -78,11 +78,6 @@
   display: block;
 }
 
-.logoDesktopWh {
-  display: none;
-  width: 100%;
-}
-
 .logoDesktopClr {
   display: flex;
   align-items: center;
@@ -188,17 +183,7 @@
     display: none;
   }
 
-  .logoDesktopWh {
-    display: flex;
-    align-items: center;
-    width: 100%;
-  }
-
-  .logoDesktopWh .brandLogoImg {
-    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
-      drop-shadow(0 0 1px rgba(255, 255, 255, 0.95));
-  }
-
+  .brandCol,
   .logoDesktopClr,
   .menuCol,
   .developerCol {
@@ -223,10 +208,7 @@
     }
   }
 
-  .header.fixed .logoDesktopWh {
-    display: none;
-  }
-
+  .header.fixed .brandCol,
   .header.fixed .logoDesktopClr,
   .header.fixed .menuCol,
   .header.fixed .developerCol {

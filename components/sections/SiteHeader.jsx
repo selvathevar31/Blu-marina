@@ -79,13 +79,6 @@ export default function SiteHeader({ onEnquireClick }) {
                 className={styles.projectLogo}
                 aria-label={`${PROJECT_INFO.brand.projectName} by ${PROJECT_INFO.brand.developerName}`}
               >
-                <span className={styles.logoDesktopWh}>
-                  <img
-                    src={SUPPLIED_ASSETS.projectLogo.src}
-                    alt={SUPPLIED_ASSETS.projectLogo.alt}
-                    className={styles.brandLogoImg}
-                  />
-                </span>
                 <span className={styles.logoDesktopClr}>
                   <img
                     src={SUPPLIED_ASSETS.projectLogo.src}
